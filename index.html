@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>LearnHub | یادگیری برای همه</title>
+<style>
+:root{--navy:#102a43;--blue:#2563eb;--ink:#172b4d;--muted:#64748b;--bg:#f5f8fc;--line:#e5eaf1}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header{background:var(--navy);color:white;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:800;letter-spacing:.3px;direction:ltr}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#e5efff;text-decoration:none;font-size:14px}
+.lang{border:1px solid #8ba3bd;background:transparent;color:white;padding:8px 12px;border-radius:10px}
+.hero{background:linear-gradient(135deg,#102a43,#1d4e89);color:white;padding:58px 6%;text-align:center}
+.hero h1{font-size:clamp(29px,5vw,48px);margin:0 0 12px}.hero p{color:#dbeafe;margin:0 auto 24px;max-width:620px}
+.btn{display:inline-block;background:#fbbf24;color:#172b4d;text-decoration:none;border:0;border-radius:12px;padding:12px 20px;font-weight:bold;cursor:pointer}
+main{max-width:1100px;margin:auto;padding:36px 5%}.section-title{margin:0 0 7px;font-size:25px}.sub{color:var(--muted);margin:0 0 22px}
+.search{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;font:inherit;margin-bottom:22px;background:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 5px 18px #102a4309}
+.emoji{font-size:32px}.card h3{margin:8px 0 4px}.card p{color:var(--muted);font-size:14px;margin:0 0 15px}
+.card button{background:#eaf1ff;color:#1d4e89;border:0;border-radius:9px;padding:9px 13px;font:inherit;cursor:pointer}
+.details{display:none;margin-top:13px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}.details.show{display:block}
+.about{margin-top:35px;background:#eaf1ff;border-radius:18px;padding:24px}
+footer{text-align:center;background:#0b1f33;color:#dbeafe;padding:22px;font-size:13px}
+[dir=ltr] body{text-align:left}[dir=ltr] .hero{text-align:center}
+@media(max-width:520px){header{padding:15px 5%}nav{gap:12px}.hero{padding:44px 5%}main{padding:28px 5%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">LearnHub</div>
+  <nav><a href="#courses" data-fa="دوره‌ها" data-en="Courses">دوره‌ها</a><a href="#about" data-fa="درباره ما" data-en="About">درباره ما</a></nav>
+  <button class="lang" id="langBtn">English</button>
+</header>
+<section class="hero">
+  <h1 data-fa="هر روز چیز تازه‌ای یاد بگیر!" data-en="Learn Something New Every Day!">هر روز چیز تازه‌ای یاد بگیر!</h1>
+  <p data-fa="به LearnHub خوش آمدی؛ جایی برای یادگیری، تمرین و پیشرفت. آموزش‌های ساده و کاربردی برای همه." data-en="Welcome to LearnHub — a place to learn, practice and grow with simple, practical lessons for everyone.">به LearnHub خوش آمدی؛ جایی برای یادگیری، تمرین و پیشرفت. آموزش‌های ساده و کاربردی برای همه.</p>
+  <a class="btn" href="#courses" data-fa="مشاهده دوره‌ها" data-en="Explore Courses">مشاهده دوره‌ها</a>
+</section>
+<main>
+  <section id="courses">
+    <h2 class="section-title" data-fa="دوره‌های آموزشی" data-en="Learning Courses">دوره‌های آموزشی</h2>
+    <p class="sub" data-fa="یک موضوع را انتخاب کن و یادگیری را شروع کن." data-en="Choose a subject and start learning.">یک موضوع را انتخاب کن و یادگیری را شروع کن.</p>
+    <input class="search" id="search" placeholder="جستجوی دوره..." aria-label="Search courses">
+    <div class="grid" id="courseGrid">
+      <article class="card" data-key="گرامر انگلیسی english grammar">
+        <div class="emoji">📘</div><h3 data-fa="گرامر انگلیسی" data-en="English Grammar">گرامر انگلیسی</h3>
+        <p data-fa="از پایه با زمان‌ها و ساختار جمله آشنا شو." data-en="Learn tenses and sentence structure from the basics.">از پایه با زمان‌ها و ساختار جمله آشنا شو.</p>
+        <button onclick="toggleDetails(this)" data-fa="مشاهده درس‌ها" data-en="View lessons">مشاهده درس‌ها</button>
+        <div class="details" data-fa="• فعل to be<br>• زمان حال ساده<br>• زمان گذشته ساده<br>• زمان آینده ساده" data-en="• Verb to be<br>• Present simple<br>• Past simple<br>• Future simple">• فعل to be<br>• زمان حال ساده<br>• زمان گذشته ساده<br>• زمان آینده ساده</div>
+      </article>
+      <article class="card" data-key="لغات انگلیسی vocabulary">
+        <div class="emoji">🔤</div><h3 data-fa="لغات انگلیسی" data-en="English Vocabulary">لغات انگلیسی</h3>
+        <p data-fa="واژه‌های پرکاربرد را همراه با معنی یاد بگیر." data-en="Build your vocabulary with useful everyday words.">واژه‌های پرکاربرد را همراه با معنی یاد بگیر.</p>
+        <button onclick="toggleDetails(this)" data-fa="مشاهده درس‌ها" data-en="View lessons">مشاهده درس‌ها</button>
+        <div class="details" data-fa="• سلام و احوال‌پرسی<br>• خانواده و دوستان<br>• غذا و خرید<br>• واژه‌های روزمره" data-en="• Greetings<br>• Family and friends<br>• Food and shopping<br>• Everyday words">• سلام و احوال‌پرسی<br>• خانواده و دوستان<br>• غذا و خرید<br>• واژه‌های روزمره</div>
+      </article>
+      <article class="card" data-key="مهارت نوشتن writing skills">
+        <div class="emoji">✍️</div><h3 data-fa="مهارت نوشتن" data-en="Writing Skills">مهارت نوشتن</h3>
+        <p data-fa="نوشتن جمله، پاراگراف و متن کوتاه را تمرین کن." data-en="Practice writing sentences, paragraphs and short texts.">نوشتن جمله، پاراگراف و متن کوتاه را تمرین کن.</p>
+        <button onclick="toggleDetails(this)" data-fa="مشاهده درس‌ها" data-en="View lessons">مشاهده درس‌ها</button>
+        <div class="details" data-fa="• ساخت جمله ساده<br>• نشانه‌گذاری<br>• نوشتن پاراگراف<br>• معرفی خود به انگلیسی" data-en="• Simple sentences<br>• Punctuation<br>• Paragraph writing<br>• Introducing yourself">• ساخت جمله ساده<br>• نشانه‌گذاری<br>• نوشتن پاراگراف<br>• معرفی خود به انگلیسی</div>
+      </article>
+      <article class="card" data-key="مهارت کامپیوتر computer skills">
+        <div class="emoji">💻</div><h3 data-fa="مهارت‌های کامپیوتر" data-en="Computer Skills">مهارت‌های کامپیوتر</h3>
+        <p data-fa="با مهارت‌های پایه دیجیتال آشنا شو." data-en="Explore essential digital skills.">با مهارت‌های پایه دیجیتال آشنا شو.</p>
+        <button onclick="toggleDetails(this)" data-fa="مشاهده درس‌ها" data-en="View lessons">مشاهده درس‌ها</button>
+        <div class="details" data-fa="• آشنایی با کامپیوتر<br>• اینترنت و جستجو<br>• ایمیل<br>• امنیت آنلاین" data-en="• Computer basics<br>• Internet and search<br>• Email<br>• Online safety">• آشنایی با کامپیوتر<br>• اینترنت و جستجو<br>• ایمیل<br>• امنیت آنلاین</div>
+      </article>
+    </div>
+  </section>
+  <section class="about" id="about">
+    <h2 data-fa="درباره LearnHub" data-en="About LearnHub">درباره LearnHub</h2>
+    <p data-fa="LearnHub یک فضای آموزشی ساده برای یادگیری در هر زمان و هر مکان است. یادگیری را با قدم‌های کوچک شروع کن و هر روز پیشرفت کن." data-en="LearnHub is a simple learning space for anyone, anywhere. Start with small steps and make progress every day.">LearnHub یک فضای آموزشی ساده برای یادگیری در هر زمان و هر مکان است. یادگیری را با قدم‌های کوچک شروع کن و هر روز پیشرفت کن.</p>
+  </section>
+</main>
+<footer>© 2026 LearnHub — <span data-fa="یادگیری، تمرین، پیشرفت" data-en="Learn • Practice • Grow">یادگیری، تمرین، پیشرفت</span></footer>
+<script>
+let english=false;
+document.getElementById('langBtn').addEventListener('click',()=>{
+ english=!english;document.documentElement.lang=english?'en':'fa';document.documentElement.dir=english?'ltr':'rtl';
+ document.getElementById('langBtn').textContent=english?'فارسی':'English';
+ document.querySelectorAll('[data-fa]').forEach(el=>{el.innerHTML=english?el.dataset.en:el.dataset.fa});
+ document.getElementById('search').placeholder=english?'Search courses...':'جستجوی دوره...';
+});
+function toggleDetails(btn){btn.nextElementSibling.classList.toggle('show')}
+document.getElementById('search').addEventListener('input',e=>{
+ const q=e.target.value.trim().toLowerCase();
+ document.querySelectorAll('.card').forEach(card=>{card.style.display=(card.dataset.key.includes(q)||card.innerText.toLowerCase().includes(q))?'block':'none'});
+});
+</script>
+</body>
+</html>
